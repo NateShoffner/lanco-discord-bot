@@ -1,10 +1,44 @@
 import re
 
+import discord
 from bs4 import BeautifulSoup
 
 
 def _looks_like_html(text: str) -> bool:
     return bool(re.search(r"<[a-zA-Z][^>]*>", text))
+
+
+def escape_markdown(text: str) -> str:
+    """Escape Discord markdown in external text used in a description or field value."""
+    if not text:
+        return text
+    return discord.utils.escape_markdown(text)
+
+
+_LABEL_FORMATTING = re.compile(r"[\\*_~`|]")
+
+
+def escape_link_label(text: str) -> str:
+    """Neutralize markdown in a link label.
+
+    Backslash escapes render literally inside masked-link labels, so brackets
+    become fullwidth lookalikes and formatting characters are suppressed by
+    wrapping the label in a code span.
+    """
+    if not text:
+        return text
+    text = text.replace("[", "［").replace("]", "］")
+    if _LABEL_FORMATTING.search(text):
+        text = "`" + text.replace("`", "ˋ") + "`"
+    return text
+
+
+def markdown_link(label: str, url: str, *, suppress_embed: bool = False) -> str:
+    """Build a ``[label](url)`` link with the label escaped and parens in the URL encoded."""
+    target = url.replace("(", "%28").replace(")", "%29")
+    if suppress_embed:
+        target = f"<{target}>"
+    return f"[{escape_link_label(label)}]({target})"
 
 
 def reddit_to_discord(text: str) -> str:
