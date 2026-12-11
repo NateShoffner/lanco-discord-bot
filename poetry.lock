@@ -289,14 +289,14 @@ files = [
 
 [[package]]
 name = "anthropic"
-version = "1.11.0"
+version = "2.20.0"
 description = "The official Python library for the anthropic API"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "anthropic-1.11.0-py3-none-any.whl", hash = "sha256:52f97b2c485cca7ac66058374f5073a3febb7e6849b16989c145d602a3efee21"},
-    {file = "anthropic-1.11.0.tar.gz", hash = "sha256:3906fabac7ad7b5b46c6186040398fc7826885c77ce34e4dd7849de16fc8d0f8"},
+    {file = "anthropic-2.20.0-py3-none-any.whl", hash = "sha256:0aeaf59a2136432f2eb56cb99c4567c0e3fb1f844f6a6809fa4b49ab562f88f9"},
+    {file = "anthropic-2.20.0.tar.gz", hash = "sha256:ccea8215a31c3bf5d81eb583c68a4017e1508cb605d2462f65a5cc41ea2d0281"},
 ]
 
 [package.dependencies]
@@ -304,6 +304,7 @@ anyio = ">=4.1.0,<5"
 docstring-parser = ">=0.15,<1"
 httpx2 = ">=2.0.0,<3"
 jiter = ">=0.4.0,<1"
+opentelemetry-api = ">=1.1.0,<2"
 pydantic = ">=1.10.0,<3"
 sniffio = ">=1,<2"
 typing-extensions = ">=4.14,<5"
@@ -1569,14 +1570,15 @@ files = [
 
 [[package]]
 name = "genai-prices"
-version = "0.1.9"
+version = "0.1.13"
 description = "Calculate prices for calling LLM inference APIs."
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
+markers = "python_version >= \"3.15\""
 files = [
-    {file = "genai_prices-0.1.9-py3-none-any.whl", hash = "sha256:3da8faa0a126e4df7be36696b90abe2be1fea8826bfcf45d39d91bc397fa9d1d"},
-    {file = "genai_prices-0.1.9.tar.gz", hash = "sha256:20ec774d32ec5d345510877fac415f2560bbfeb081bc4cd4e7ebce57a5503e8d"},
+    {file = "genai_prices-0.1.13-py3-none-any.whl", hash = "sha256:6d2b40760a2f7f5e207bac9b98de0af80e60c58ead497872a5331a7cee610477"},
+    {file = "genai_prices-0.1.13.tar.gz", hash = "sha256:76c9e2dd3917fdacdf3bc562297c4591384142ea2283c477e1512fafa4e3a384"},
 ]
 
 [package.dependencies]
@@ -1585,6 +1587,26 @@ pydantic = ">=2.10"
 
 [package.extras]
 cli = ["pydantic-settings (>=2.11)", "rich (>=14.3.2)", "rich-argparse (>=1.7.2)"]
+
+[[package]]
+name = "genai-prices"
+version = "0.3.0"
+description = "Calculate prices for calling LLM inference APIs."
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version == \"3.14\""
+files = [
+    {file = "genai_prices-0.3.0-py3-none-any.whl", hash = "sha256:f0a70d1116f6ec0df62986daa6f0323ba72e0f7cd6fb6877d9f08855df39475e"},
+    {file = "genai_prices-0.3.0.tar.gz", hash = "sha256:3ddd90d9bbccc0afd190eccc95056a872005d3b3544ecd2f4f278ee0859867f6"},
+]
+
+[package.dependencies]
+httpx2 = ">=2.0"
+pydantic = {version = ">=2.10", markers = "python_version < \"3.15\""}
+
+[package.extras]
+cli = ["pydantic-settings (>=2.11)", "rich (>=14.3.2)", "rich-argparse (>=1.8.0)"]
 
 [[package]]
 name = "geojson"
@@ -1630,14 +1652,14 @@ urllib3 = ["packaging (>=20.0)", "urllib3 (>=1.26.15,<3.0.0)"]
 
 [[package]]
 name = "google-genai"
-version = "2.28.0"
+version = "2.34.0"
 description = "GenAI Python SDK"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "google_genai-2.28.0-py3-none-any.whl", hash = "sha256:cdee15e2fbfea08ea61bce6e5bfbb3301db4bd13a52dccfa8c8d1167e37ca1cc"},
-    {file = "google_genai-2.28.0.tar.gz", hash = "sha256:970cb2eaf1951949851c3e0a5b70265cfea8a408fb7361c7c980a84d90672bf2"},
+    {file = "google_genai-2.34.0-py3-none-any.whl", hash = "sha256:a4cb02aebc4c357f863d2938132f0e3f7967fc5e00b8a4078673f68aad340665"},
+    {file = "google_genai-2.34.0.tar.gz", hash = "sha256:8e182cf3f73384167b96861cf0aef5102b5070f2db1ea11002879e913806ef37"},
 ]
 
 [package.dependencies]
@@ -1650,10 +1672,11 @@ requests = ">=2.28.1,<3.0.0"
 sniffio = "*"
 tenacity = ">=8.2.3,<9.2.0"
 typing-extensions = ">=4.14.0,<5.0.0"
-websockets = ">=13.0.0,<17.0"
+websockets = ">=13.0.0,<18.0"
 
 [package.extras]
 aiohttp = ["aiohttp (>=3.10.11,<4.0.0)"]
+httpx2 = ["httpx2 (>=2.0.0,<3.0.0)"]
 local-tokenizer = ["pillow", "protobuf", "sentencepiece (>=0.2.0)", "torch", "torchvision", "transformers"]
 pyopenssl = ["pyopenssl"]
 
@@ -2882,14 +2905,14 @@ symbolic = ["sympy"]
 
 [[package]]
 name = "openai"
-version = "3.24.0"
+version = "3.66.0"
 description = "The official Python library for the openai API"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "openai-3.24.0-py3-none-any.whl", hash = "sha256:b59703a3e3b5df78b269e90049d383a1dda58c90104cc4be59db21078db4b7a4"},
-    {file = "openai-3.24.0.tar.gz", hash = "sha256:1e7463f7d78773ab2ce4fe85710481aa5bd5ffefd54c8de4b067506cd2d42895"},
+    {file = "openai-3.66.0-py3-none-any.whl", hash = "sha256:8c7436cd737cc08dc33f6154f284065ebed17643ece9558982efa908fb76e794"},
+    {file = "openai-3.66.0.tar.gz", hash = "sha256:2764e304af68a61827c3f27f9e6aaf613fbdcad7c37a34b098f5a51e5fe4c934"},
 ]
 
 [package.dependencies]
@@ -2901,10 +2924,11 @@ sniffio = "*"
 typing-extensions = ">=4.14,<5"
 
 [package.extras]
-aiohttp = ["aiohttp (>=3.14.3)"]
+aiohttp = ["aiohttp (>=3.14.4)", "multidict (>=6.9.1)", "yarl (>=1.25.1)"]
 bedrock = ["botocore (>=1.40.0,<2)", "urllib3 (>=2.7.0,<3)"]
 datalib = ["numpy (>=1)", "pandas (>=1.2.3)"]
-realtime = ["websockets (>=13,<16)"]
+realtime = ["websockets (>=13,<18)"]
+vertex = ["google-auth[requests] (>=2.36,<3)"]
 voice-helpers = ["numpy (>=2.0.2)", "sounddevice (>=0.5.1)"]
 
 [[package]]
@@ -3691,78 +3715,80 @@ timezone = ["tzdata ; python_version >= \"3.9\" and platform_system == \"Windows
 
 [[package]]
 name = "pydantic-ai"
-version = "2.54.0"
+version = "2.67.0"
 description = "AI Agent Framework, the Pydantic way"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pydantic_ai-2.54.0-py3-none-any.whl", hash = "sha256:c69ad15501e49a8584ce24bc89c4fa7bd67e15a8294fbeb28e3d017fe6480119"},
-    {file = "pydantic_ai-2.54.0.tar.gz", hash = "sha256:8c3e4a08a9e5a4aa28c80ca40e064fe1115dfcc9ffdd2faa3818046ab6766467"},
+    {file = "pydantic_ai-2.67.0-py3-none-any.whl", hash = "sha256:05287c6c6548f4987bf5910f77b86b45e0748e5b2cd7e75863e69400549c2ecb"},
+    {file = "pydantic_ai-2.67.0.tar.gz", hash = "sha256:177c23c9be9ff5ed2a80deace16bee18b3a4a025dbe9aaa3f93b7c07771a047e"},
 ]
 
 [package.dependencies]
-pydantic-ai-slim = {version = "2.54.0", extras = ["anthropic", "cli", "evals", "google", "logfire", "mcp", "openai", "web"]}
+pydantic-ai-slim = {version = "2.67.0", extras = ["anthropic", "cli", "evals", "google", "logfire", "mcp", "openai", "web"]}
 
 [package.extras]
-ag-ui = ["pydantic-ai-slim[ag-ui] (==2.54.0)"]
-bedrock = ["pydantic-ai-slim[bedrock] (==2.54.0)"]
-bedrock-mantle = ["pydantic-ai-slim[bedrock-mantle] (==2.54.0)"]
-cohere = ["pydantic-ai-slim[cohere] (==2.54.0)"]
-dbos = ["pydantic-ai-slim[dbos] (==2.54.0)"]
-duckduckgo = ["pydantic-ai-slim[duckduckgo] (==2.54.0)"]
-exa = ["pydantic-ai-slim[exa] (==2.54.0)"]
-examples = ["pydantic-ai-examples (==2.54.0)"]
-google-realtime = ["pydantic-ai-slim[google-realtime] (==2.54.0)"]
-groq = ["pydantic-ai-slim[groq] (==2.54.0)"]
-huggingface = ["pydantic-ai-slim[huggingface] (==2.54.0)"]
-mcp-tasks = ["pydantic-ai-slim[mcp-tasks] (==2.54.0)"]
-mistral = ["pydantic-ai-slim[mistral] (==2.54.0)"]
-openai-realtime = ["pydantic-ai-slim[openai-realtime] (==2.54.0)"]
-openrouter = ["pydantic-ai-slim[openrouter] (==2.54.0)"]
-prefect = ["pydantic-ai-slim[prefect] (==2.54.0)"]
-realtime = ["pydantic-ai-slim[realtime] (==2.54.0)"]
-retries = ["pydantic-ai-slim[retries] (==2.54.0)"]
-sentence-transformers = ["pydantic-ai-slim[sentence-transformers] (==2.54.0)"]
-spec = ["pydantic-ai-slim[spec] (==2.54.0)"]
-tavily = ["pydantic-ai-slim[tavily] (==2.54.0)"]
-temporal = ["pydantic-ai-slim[temporal] (==2.54.0)"]
-typesafe = ["pydantic-ai-slim[typesafe] (==2.54.0)"]
-ui = ["pydantic-ai-slim[ui] (==2.54.0)"]
-voyageai = ["pydantic-ai-slim[voyageai] (==2.54.0)"]
-web-fetch = ["pydantic-ai-slim[web-fetch] (==2.54.0)"]
-xai = ["pydantic-ai-slim[xai] (==2.54.0)"]
-xai-realtime = ["pydantic-ai-slim[xai-realtime] (==2.54.0)"]
+ag-ui = ["pydantic-ai-slim[ag-ui] (==2.67.0)"]
+bedrock = ["pydantic-ai-slim[bedrock] (==2.67.0)"]
+bedrock-mantle = ["pydantic-ai-slim[bedrock-mantle] (==2.67.0)"]
+cohere = ["pydantic-ai-slim[cohere] (==2.67.0)"]
+dbos = ["pydantic-ai-slim[dbos] (==2.67.0)"]
+duckduckgo = ["pydantic-ai-slim[duckduckgo] (==2.67.0)"]
+elevenlabs-agents-realtime = ["pydantic-ai-slim[elevenlabs-agents-realtime] (==2.67.0)"]
+elevenlabs-realtime = ["pydantic-ai-slim[elevenlabs-realtime] (==2.67.0)"]
+exa = ["pydantic-ai-slim[exa] (==2.67.0)"]
+examples = ["pydantic-ai-examples (==2.67.0)"]
+google-realtime = ["pydantic-ai-slim[google-realtime] (==2.67.0)"]
+groq = ["pydantic-ai-slim[groq] (==2.67.0)"]
+huggingface = ["pydantic-ai-slim[huggingface] (==2.67.0)"]
+mcp-tasks = ["pydantic-ai-slim[mcp-tasks] (==2.67.0)"]
+mistral = ["pydantic-ai-slim[mistral] (==2.67.0)"]
+openai-realtime = ["pydantic-ai-slim[openai-realtime] (==2.67.0)"]
+openrouter = ["pydantic-ai-slim[openrouter] (==2.67.0)"]
+prefect = ["pydantic-ai-slim[prefect] (==2.67.0)"]
+realtime = ["pydantic-ai-slim[realtime] (==2.67.0)"]
+retries = ["pydantic-ai-slim[retries] (==2.67.0)"]
+sentence-transformers = ["pydantic-ai-slim[sentence-transformers] (==2.67.0)"]
+spec = ["pydantic-ai-slim[spec] (==2.67.0)"]
+tavily = ["pydantic-ai-slim[tavily] (==2.67.0)"]
+temporal = ["pydantic-ai-slim[temporal] (==2.67.0)"]
+typesafe = ["pydantic-ai-slim[typesafe] (==2.67.0)"]
+ui = ["pydantic-ai-slim[ui] (==2.67.0)"]
+voyageai = ["pydantic-ai-slim[voyageai] (==2.67.0)"]
+web-fetch = ["pydantic-ai-slim[web-fetch] (==2.67.0)"]
+xai = ["pydantic-ai-slim[xai] (==2.67.0)"]
+xai-realtime = ["pydantic-ai-slim[xai-realtime] (==2.67.0)"]
 
 [[package]]
 name = "pydantic-ai-slim"
-version = "2.54.0"
+version = "2.67.0"
 description = "AI Agent Framework, the Pydantic way, slim package"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pydantic_ai_slim-2.54.0-py3-none-any.whl", hash = "sha256:b64d2394f1b38d8b02c9a7916ce7bd331cfc25df41372e68d847fd71801fe112"},
-    {file = "pydantic_ai_slim-2.54.0.tar.gz", hash = "sha256:e39fd5ded83c5f2f1b271f42707de04fba420c4fd2c3bbc809d8d57614b904df"},
+    {file = "pydantic_ai_slim-2.67.0-py3-none-any.whl", hash = "sha256:1c73f35a90b42a1f31b2d5237d4b57a4eddc8cdb78bc2536ac4030986e4c17fc"},
+    {file = "pydantic_ai_slim-2.67.0.tar.gz", hash = "sha256:ee0fc3e74c921c8b27c20f6fd0b12e4d30e07f86fe41a803244e615873000a08"},
 ]
 
 [package.dependencies]
-anthropic = {version = ">=1.9.0", optional = true, markers = "extra == \"anthropic\""}
+anthropic = {version = ">=1.15.0", optional = true, markers = "extra == \"anthropic\""}
 anyio = ">=4.7.0"
 argcomplete = {version = ">=3.5.0", optional = true, markers = "extra == \"cli\""}
 fastmcp-slim = {version = ">=3.3.0,<5", extras = ["client"], optional = true, markers = "extra == \"mcp\""}
-genai-prices = ">=0.1.9"
-google-genai = {version = ">=2.25.0", optional = true, markers = "extra == \"google\""}
+genai-prices = ">=0.1.13"
+google-genai = {version = ">=2.30.0,<3", optional = true, markers = "extra == \"google\""}
 griffelib = ">=2.0"
 httpx2 = ">=2.7"
 logfire = {version = ">=4.39.0", extras = ["httpx"], optional = true, markers = "extra == \"logfire\""}
-openai = {version = ">=3.19.0", optional = true, markers = "extra == \"openai\""}
+openai = {version = ">=3.31.0", optional = true, markers = "extra == \"openai\""}
 opentelemetry-api = ">=1.28.0"
 opentelemetry-instrumentation-httpx = {version = ">=0.65b0", optional = true, markers = "extra == \"logfire\""}
 prompt-toolkit = {version = ">=3", optional = true, markers = "extra == \"cli\""}
 pydantic = ">=2.12"
-pydantic-evals = {version = "2.54.0", optional = true, markers = "extra == \"evals\""}
-pydantic-graph = "2.54.0"
+pydantic-evals = {version = "2.67.0", optional = true, markers = "extra == \"evals\""}
+pydantic-graph = "2.67.0"
 pyperclip = {version = ">=1.9.0", optional = true, markers = "extra == \"cli\""}
 pyyaml = {version = ">=6.0.2", optional = true, markers = "extra == \"cli\""}
 rich = {version = ">=13", optional = true, markers = "extra == \"cli\""}
@@ -3772,34 +3798,36 @@ typing-inspection = ">=0.4.0"
 uvicorn = {version = ">=0.38.0", optional = true, markers = "extra == \"web\""}
 
 [package.extras]
-ag-ui = ["ag-ui-protocol (>=0.1.10,<1)", "starlette (>=0.46.2)"]
-anthropic = ["anthropic (>=1.9.0)"]
+ag-ui = ["ag-ui-protocol (>=0.1.10)", "starlette (>=0.46.2)"]
+anthropic = ["anthropic (>=1.15.0)"]
 bedrock = ["boto3 (>=1.42.63)"]
-bedrock-mantle = ["botocore (>=1.42.63)", "openai (>=3.19.0)"]
-cerebras = ["openai (>=3.19.0)"]
+bedrock-mantle = ["botocore (>=1.42.63)", "openai (>=3.31.0)"]
+cerebras = ["openai (>=3.31.0)"]
 cli = ["argcomplete (>=3.5.0)", "prompt-toolkit (>=3)", "pyperclip (>=1.9.0)", "pyyaml (>=6.0.2)", "rich (>=13)"]
 cohere = ["cohere (>=5.20.6) ; platform_system != \"Emscripten\""]
-crusoe = ["openai (>=3.19.0)"]
+crusoe = ["openai (>=3.31.0)"]
 dbos = ["dbos (>=2.10.0)"]
 duckduckgo = ["ddgs (>=9.0.0)"]
-evals = ["pydantic-evals (==2.54.0)"]
+elevenlabs-agents-realtime = ["websockets (>=14.0)"]
+elevenlabs-realtime = ["openai (>=3.31.0)", "tiktoken (>=0.12.0)", "websockets (>=14.0)"]
+evals = ["pydantic-evals (==2.67.0)"]
 exa = ["exa-py (>=2.0.0)"]
-google = ["google-genai (>=2.25.0)"]
-google-realtime = ["google-genai (>=2.25.0)", "websockets (>=14.0)"]
+google = ["google-genai (>=2.30.0,<3)"]
+google-realtime = ["google-genai (>=2.30.0,<3)", "websockets (>=14.0)"]
 groq = ["groq (>=0.25.0)"]
 huggingface = ["hf-xet (<1.5.0) ; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\"", "huggingface-hub (>=1.3.4,<2.0.0)"]
 logfire = ["logfire[httpx] (>=4.39.0)", "opentelemetry-instrumentation-httpx (>=0.65b0)"]
 mcp = ["fastmcp-slim[client] (>=3.3.0,<5)"]
 mcp-tasks = ["fastmcp-slim[client] (>=4.0.0b1,<5)", "fastmcp-tasks (>=4.0.0b1,<5)"]
-mistral = ["mistralai (>=2.9.2)"]
-openai = ["openai (>=3.19.0)", "tiktoken (>=0.12.0)"]
-openai-realtime = ["openai (>=3.19.0)", "tiktoken (>=0.12.0)", "websockets (>=14.0)"]
-openrouter = ["openai (>=3.19.0)"]
-prefect = ["prefect (>=3.7.5)"]
+mistral = ["mistralai (>=3.1.0)"]
+openai = ["openai (>=3.31.0)", "tiktoken (>=0.12.0)"]
+openai-realtime = ["openai (>=3.31.0)", "tiktoken (>=0.12.0)", "websockets (>=14.0)"]
+openrouter = ["openai (>=3.31.0)"]
+prefect = ["prefect (>=3.9.0)"]
 realtime = ["websockets (>=14.0)"]
 retries = ["httpx (>=0.27)", "tenacity (>=8.2.3)"]
 sentence-transformers = ["sentence-transformers (>=5.2.0) ; python_version < \"3.14\""]
-snowflake = ["openai (>=3.19.0)"]
+snowflake = ["openai (>=3.31.0)"]
 spec = ["pydantic-handlebars (>=0.1.0)", "pyyaml (>=6.0.2)"]
 tavily = ["tavily-python (>=0.5.0)"]
 temporal = ["temporalio (>=1.27.0)"]
@@ -3809,8 +3837,8 @@ voyageai = ["voyageai (>=0.3.7) ; python_version < \"3.14\""]
 web = ["starlette (>=1.3.1)", "uvicorn (>=0.38.0)"]
 web-fetch = ["markdownify (>=1.2)"]
 xai = ["xai-sdk (>=1.16.0)"]
-xai-realtime = ["openai (>=3.19.0)", "tiktoken (>=0.12.0)", "websockets (>=14.0)", "xai-sdk (>=1.16.0)"]
-zai = ["openai (>=3.19.0)"]
+xai-realtime = ["openai (>=3.31.0)", "tiktoken (>=0.12.0)", "websockets (>=14.0)", "xai-sdk (>=1.16.0)"]
+zai = ["openai (>=3.31.0)"]
 
 [[package]]
 name = "pydantic-core"
@@ -3947,21 +3975,21 @@ typing-extensions = ">=4.14.1"
 
 [[package]]
 name = "pydantic-evals"
-version = "2.54.0"
+version = "2.67.0"
 description = "Framework for evaluating stochastic code execution, especially code making use of LLMs"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pydantic_evals-2.54.0-py3-none-any.whl", hash = "sha256:8665229260b3af238c1d6a36f7cbd79801b4d315d50685a66c1bb260e5466227"},
-    {file = "pydantic_evals-2.54.0.tar.gz", hash = "sha256:e2bf339714006a1095e738db8e5a49c1e8f03c832d7877b11ecb32bd3dcd5a6c"},
+    {file = "pydantic_evals-2.67.0-py3-none-any.whl", hash = "sha256:da363e84c41752bdb601a11418059a1d15fe4dc9385fcd5f118fdff945bcf892"},
+    {file = "pydantic_evals-2.67.0.tar.gz", hash = "sha256:a260d064174f7af061d58ca3260c1624fa25d2fa6fb2a39f4838efa6b3aa415d"},
 ]
 
 [package.dependencies]
 anyio = ">=4.7.0"
 logfire-api = ">=3.14.1"
 pydantic = ">=2.12"
-pydantic-ai-slim = "2.54.0"
+pydantic-ai-slim = "2.67.0"
 pyyaml = ">=6.0.2"
 rich = ">=13.9.4"
 
@@ -3970,14 +3998,14 @@ logfire = ["logfire (>=3.14.1)"]
 
 [[package]]
 name = "pydantic-graph"
-version = "2.54.0"
+version = "2.67.0"
 description = "Graph and state machine library"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pydantic_graph-2.54.0-py3-none-any.whl", hash = "sha256:465b87d5507af1341ba31b949af8619009c5010068159e52cf9b9806eb674fa4"},
-    {file = "pydantic_graph-2.54.0.tar.gz", hash = "sha256:948ff7249c28643ff028b47fab22b8a5b36912c59bb947c2a9b9bc18de1d5fa5"},
+    {file = "pydantic_graph-2.67.0-py3-none-any.whl", hash = "sha256:a36e738849db3bf72af0405e4734b4cc2932825bf93a62d6a99812e93e08cf58"},
+    {file = "pydantic_graph-2.67.0.tar.gz", hash = "sha256:b39fa3b3634ba7b9451504b1c4f088eef078f3507d9168334806a16b13199bb6"},
 ]
 
 [package.dependencies]
