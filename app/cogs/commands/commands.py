@@ -7,7 +7,7 @@ from discord.ext import commands
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, BinaryContent
 from reactionmenu import ReactionButton, ReactionMenu
-from utils.ai_utils import run_agent
+from utils.ai_utils import DEFAULT_MODEL, run_agent
 from utils.apm import transaction as apm_transaction
 from utils.command_utils import is_bot_owner_or_admin
 from utils.message_utils import DISCORD_MESSAGE_LIMIT, exceeds_discord_limit
@@ -202,7 +202,7 @@ class Commands(LancoCog, name="Commands", description="Custom guild commands"):
     def __init__(self, bot: commands.Bot):
         super().__init__(bot)
         self.agent = Agent(
-            model="openai:gpt-5-nano",
+            model=DEFAULT_MODEL,
             system_prompt="Generate a concise and relevant response based on the user's command prompt.",
             output_type=AICommandResponse,
         )

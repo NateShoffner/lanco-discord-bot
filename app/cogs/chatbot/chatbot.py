@@ -13,7 +13,7 @@ from models_core import BlacklistedUser
 from PIL import Image
 from pydantic_ai import Agent, BinaryContent, ImageUrl
 from pydantic_ai.messages import ModelMessage
-from utils.ai_utils import run_agent
+from utils.ai_utils import DEFAULT_MODEL, run_agent
 from utils.config import get_guild_config
 from utils.message_utils import DISCORD_MESSAGE_LIMIT, exceeds_discord_limit
 from utils.tracked_message import is_message_tracked
@@ -207,7 +207,7 @@ class ChatBot(
     def get_agent(self, channel: discord.TextChannel) -> Agent:
         if channel.id not in self.channel_agents:
             agent = Agent(
-                model="openai:gpt-5-nano",
+                model=DEFAULT_MODEL,
                 system_prompt=self.get_channel_prompt(channel),
                 output_type=str,
                 model_settings={"openai_reasoning_effort": "low"},

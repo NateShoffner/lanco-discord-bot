@@ -8,7 +8,7 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from reactionmenu import ReactionButton, ReactionMenu
-from utils.ai_utils import run_agent
+from utils.ai_utils import DEFAULT_MODEL, run_agent
 from utils.command_utils import is_bot_owner_or_admin
 from utils.tracked_message import track_message_ids
 
@@ -85,7 +85,7 @@ class OpenAIPrompts(
         ai_id = AIpromptConfig.id
         if ai_id not in self.custom_agents:
             agent = Agent(
-                model="openai:gpt-5-nano",
+                model=DEFAULT_MODEL,
                 system_prompt="You are a helpful assistant that responds to user queries.",
                 output_type=CustomBotConversation,
             )

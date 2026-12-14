@@ -15,6 +15,7 @@ from typing import Any, Optional
 
 from pydantic import BaseModel, Field, create_model
 from pydantic_ai import Agent, BinaryContent
+from utils.ai_utils import DEFAULT_MODEL
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +42,7 @@ class VisionQuestion:
 
 
 class VisionClassifier:
-    def __init__(self, model: str = "openai:gpt-5-nano"):
+    def __init__(self, model: str = DEFAULT_MODEL):
         self.model: str = model
 
     def _build_output_model(self, questions: list[VisionQuestion]) -> type[BaseModel]:

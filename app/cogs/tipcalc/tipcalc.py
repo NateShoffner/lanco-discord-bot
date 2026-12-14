@@ -7,7 +7,7 @@ from discord import Embed, Message
 from discord.ext import commands
 from pydantic import BaseModel
 from pydantic_ai import Agent, BinaryContent
-from utils.ai_utils import run_agent
+from utils.ai_utils import DEFAULT_MODEL, run_agent
 from utils.file_downloader import FileDownloader
 
 
@@ -90,7 +90,7 @@ class TipCalc(LancoCog, name="TipCalc", description="Tip calculator commands"):
     def __init__(self, bot: commands.Bot):
         super().__init__(bot)
         self.agent = Agent(
-            model="openai:gpt-5-nano",
+            model=DEFAULT_MODEL,
             system_prompt="Describe this image.",
             output_type=BillDetails,
         )

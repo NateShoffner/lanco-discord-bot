@@ -1,10 +1,18 @@
 import logging
+import os
 from typing import Awaitable, Callable
 
 from pydantic_ai.agent import AgentRunResult
 from pydantic_ai.exceptions import ModelHTTPError
 
 logger = logging.getLogger(__name__)
+
+# Every cog shares one model so a provider retirement is a one-line change here
+# rather than a hunt through ten call sites. OpenAI shuts models down on a
+# published date and the endpoint starts returning 404 model_not_found that
+# morning, which surfaces to users as a generic "something went wrong" reply.
+# AI_MODEL overrides it without a code change when that happens again.
+DEFAULT_MODEL = os.getenv("AI_MODEL") or "openai:gpt-5.4-nano"
 
 
 def _http_error_msg(e: ModelHTTPError) -> str:
