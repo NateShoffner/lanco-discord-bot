@@ -8,6 +8,7 @@ from discord.ext import commands
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, BinaryContent
 from pydantic_ai.exceptions import ModelHTTPError
+from utils.ai_utils import DEFAULT_MODEL
 from utils.file_downloader import FileDownloader
 from utils.tracked_message import track_message_ids
 
@@ -40,7 +41,7 @@ class HotDog(LancoCog, name="HotDog", description="Profile Glizzies"):
             name="Hot Dog", callback=self.ctx_menu, errback=self.ctx_menu_error
         )
         self.agent = Agent(
-            model="openai:gpt-5-nano",
+            model=DEFAULT_MODEL,
             system_prompt="Describe this image.",
             output_type=ImageDetails,
         )

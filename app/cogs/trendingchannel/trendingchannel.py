@@ -21,13 +21,11 @@ from discord import app_commands
 from discord.ext import commands, tasks
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
-from utils.ai_utils import run_agent
+from utils.ai_utils import DEFAULT_MODEL, run_agent
 from utils.command_utils import is_bot_owner_or_admin
 from utils.message_utils import get_user_messages
 
 from .models import TrendingChannelConfig
-
-MODEL = "openai:gpt-5-nano"
 
 # how often the loop checks whether any channel is due
 POLL_INTERVAL_SECONDS = 60
@@ -158,7 +156,7 @@ class TrendingChannel(
         # built on first use so the cog can be constructed without a key in tests
         if self._agent is None:
             self._agent = Agent(
-                model=MODEL,
+                model=DEFAULT_MODEL,
                 system_prompt=SYSTEM_PROMPT,
                 output_type=ChannelPulse,
             )

@@ -10,7 +10,7 @@ from cogs.lancocog import LancoCog
 from discord.ext import commands
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
-from utils.ai_utils import run_agent
+from utils.ai_utils import DEFAULT_MODEL, run_agent
 from utils.channel_lock import command_channel_lock
 from utils.markdown_utils import escape_markdown
 from utils.message_utils import get_user_messages
@@ -66,12 +66,12 @@ class Summarize(
     def __init__(self, bot):
         super().__init__(bot)
         self.agent = Agent(
-            model="openai:gpt-5-nano",
+            model=DEFAULT_MODEL,
             system_prompt=self.SYSTEM_PROMPT,
             output_type=ChannelDiscussion,
         )
         self.eli5_agent = Agent(
-            model="openai:gpt-5-nano",
+            model=DEFAULT_MODEL,
             system_prompt="Explain the current vibe of the channel in a way that a 5-year-old would understand.",
             output_type=ChannelDiscussion,
         )
