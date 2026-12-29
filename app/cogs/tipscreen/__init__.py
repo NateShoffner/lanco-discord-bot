@@ -1,0 +1,1 @@
+from .tipscreen import setup
